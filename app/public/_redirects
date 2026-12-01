@@ -1,0 +1,2 @@
+# Netlify: qualquer rota do app (ex.: /app/agenda/123) abre o index.html; o roteador do app resolve.
+/*    /index.html   200
