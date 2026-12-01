@@ -1,0 +1,25 @@
+# dependências e builds
+node_modules/
+dist/
+dist-ssr/
+
+# capturas e comparações de animação (centenas de MB, geradas localmente)
+.reanimate/
+
+# variáveis de ambiente e arquivos locais
+.env
+.env.*
+!.env.example
+*.local
+
+# configuração local de ferramentas
+.claude/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
