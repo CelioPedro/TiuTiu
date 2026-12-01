@@ -1,0 +1,50 @@
+/* A5 — ícones dos serviços (gerados por scripts/build-service-icons.py).
+   Ocupam o lugar dos Lottie: mesmo tamanho (o .service-svg continua sendo aberto pelo services.js)
+   e um movimento pequeno em loop, como os originais. */
+.service-icon { width: 100%; height: 100%; }
+.service-icon svg { width: 100%; height: 100%; display: block; overflow: visible; }
+/* só as peças animadas por CSS giram/escalam em torno da própria caixa; o resto mantém o
+   transform do SVG intacto (inclinações e rotações fixas do desenho) */
+.si-plunger, .si-liquid, .si-drop, .si-scan, .si-beat, .si-bub, .si-z { transform-box: fill-box; }
+
+/* consulta (estetoscópio) e tesoura giram com animateTransform no próprio SVG: o centro do giro fica
+   nas coordenadas do desenho, o que a transform-origin do CSS não garante com o viewBox recortado */
+
+/* vacinas: êmbolo desce, líquido diminui, gota cai */
+.si-plunger { animation: si-push 2.2s ease-in-out infinite; }
+.si-liquid { transform-origin: right center; animation: si-liquid 2.2s ease-in-out infinite; }
+.si-drop { transform-origin: center top; animation: si-drop 2.2s ease-in infinite; }
+@keyframes si-push { 0%, 15% { transform: translateX(0); } 55%, 70% { transform: translateX(70px); } 100% { transform: translateX(0); } }
+@keyframes si-liquid { 0%, 15% { transform: scaleX(1); } 55%, 70% { transform: scaleX(0.62); } 100% { transform: scaleX(1); } }
+@keyframes si-drop { 0%, 45% { transform: translateY(0) scale(0); opacity: 0; } 55% { transform: translateY(0) scale(1); opacity: 1; } 80% { transform: translateY(70px) scale(1); opacity: 0; } 100% { opacity: 0; } }
+
+/* exames: a linha de varredura desce pela tela */
+.si-scan { animation: si-scan 2s ease-in-out infinite alternate; }
+@keyframes si-scan { from { transform: translateY(0); } to { transform: translateY(168px); } }
+
+/* cirurgia: coração batendo */
+.si-beat { transform-origin: center; animation: si-beat 1.1s ease-in-out infinite; }
+@keyframes si-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(0.96); } 45% { transform: scale(1.12); } 60% { transform: scale(1); } }
+
+/* banho e tosa: tesoura abre e fecha, bolhas sobem */
+.si-bub { animation: si-bub 2.4s ease-out infinite; }
+.si-bub2 { animation-delay: -0.8s; }
+.si-bub3 { animation-delay: -1.6s; }
+@keyframes si-bub { 0% { transform: translateY(40px) scale(0.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-90px) scale(1.05); opacity: 0; } }
+
+/* pronto-socorro: sirene pisca */
+.si-rays { animation: si-blink 0.8s steps(1) infinite; }
+.si-dome { animation: si-dome 0.8s steps(1) infinite; }
+@keyframes si-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes si-dome { 0%, 49% { fill: #ff5400; } 50%, 100% { fill: #ff8a4c; } }
+
+/* hotel e creche: zzz sobem um depois do outro */
+.si-z { animation: si-z 2.4s ease-out infinite; opacity: 0; }
+.si-z2 { animation-delay: 0.5s; }
+.si-z3 { animation-delay: 1s; }
+@keyframes si-z { 0% { transform: translate(-20px, 30px); opacity: 0; } 20% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(10px, -20px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .service-icon * { animation: none !important; }
+  .si-z, .si-drop { opacity: 1; }
+}

@@ -1,0 +1,17 @@
+/* Ajustes do clone (não existem no original). */
+html.skip-loader .loader { display: none !important; }
+
+/* TIU 26: o logo é ~21% mais estreito que o TWO 26 (100.6 x 28 em vez de 127 x 28);
+   ajusta o espaço para manter a mesma altura do original */
+.navbar-logo, .navbar-logo-contact { width: 6.29em; }
+@media screen and (max-width: 991px) {
+  .navbar-logo, .navbar-logo-contact { width: 4.75em; }
+}
+@media screen and (max-width: 767px) {
+  .navbar-logo { width: auto; }
+}
+
+/* Serviços: o balão do original fica preso pela borda de baixo (bottom: -2em) e cresce para cima.
+   Lá os textos têm 2 linhas; em português vários têm 3, e a linha a mais subia por cima do título e
+   do ícone (CIRURGIA). Preso pelo topo, logo abaixo do título (nossos ícones são menores que os Lottie), ele cresce para baixo. */
+.service-block-para-wrapper { top: calc(100% - 0.6em); bottom: auto; }
