@@ -279,3 +279,13 @@ a.linha-lista:hover { background: #fff; }
 .topo > a { display: inline-flex; align-items: center; min-height: 44px; }
 /* links de nome dentro de cartões: área de toque maior */
 .link-forte { display: inline-block; padding: 0.55rem 0; color: inherit; }
+
+/* ═══ Ajustes de layout do painel (telas grandes) ═══ */
+@media (min-width: 821px) {
+  /* a barra lateral fica parada na altura da tela; só o conteúdo rola */
+  .lateral { position: sticky; top: 0; height: 100dvh; overflow-y: auto; }
+  /* o conteúdo usa a largura disponível (antes parava em ~1100 px e sobrava espaço à direita) */
+  .app-equipe .conteudo { max-width: none; width: 100%; }
+}
+/* filtros e abas quebram linha em vez de rolar de lado escondido */
+.abas-pagina { flex-wrap: wrap; overflow-x: visible; }

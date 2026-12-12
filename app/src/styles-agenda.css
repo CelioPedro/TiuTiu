@@ -1,5 +1,5 @@
 /* ═══ S2: agenda da equipe ═══ */
-.app-equipe .conteudo { max-width: 1280px; min-width: 0; }
+.app-equipe .conteudo { min-width: 0; }
 .agenda-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .acoes-topo { flex-wrap: wrap; }
 .barra-agenda { flex-wrap: wrap; }
@@ -10,7 +10,7 @@
 .resumo-dia .previsto { margin-left: auto; font-weight: 700; color: var(--laranja-escuro); }
 
 /* grade do dia: coluna de horas fixa à esquerda, uma coluna por profissional */
-.grade-dia { --hcol: 52px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); overflow: auto; max-height: calc(100dvh - 260px); min-height: 380px; }
+.grade-dia { --hcol: 52px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); overflow: auto; max-height: calc(100dvh - 310px); min-height: 380px; }
 .grade-cabeca, .grade-corpo { display: grid; grid-template-columns: var(--hcol) repeat(var(--colunas), minmax(190px, 1fr)); min-width: calc(var(--hcol) + var(--colunas) * 190px); }
 .grade-cabeca { position: sticky; top: 0; z-index: 4; background: var(--branco); border-bottom: 1px solid rgba(29, 29, 27, 0.1); }
 .grade-cabeca > span { padding: 0.7rem 0.8rem; display: grid; line-height: 1.2; border-left: 1px solid rgba(29, 29, 27, 0.07); }
