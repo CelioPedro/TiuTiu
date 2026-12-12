@@ -20,14 +20,16 @@ export function InicioTutor() {
   }, []);
 
   return (
-    <main className="pilha" style={{ "--gap": "1.75rem" } as React.CSSProperties}>
+    <main className="pilha inicio" style={{ "--gap": "1.75rem" } as React.CSSProperties}>
       <h1>
         Oi{nome ? "," : ""}
         <br />
         <span className="laranja">{nome ?? "tudo bem?"}</span>
       </h1>
 
-      <section className="pilha" style={{ "--gap": "0.75rem" } as React.CSSProperties} aria-labelledby="prox">
+      {/* no computador: próximos e pets lado a lado */}
+      <div className="inicio-colunas">
+      <section className="pilha" aria-labelledby="prox">
         <div className="linha entre">
           <h2 id="prox">{proximos && proximos.length > 1 ? "Próximos" : "Próximo"}</h2>
           {proximos && proximos.length > 2 && <Link className="link" to="/app/agenda">Ver todos</Link>}
@@ -55,6 +57,7 @@ export function InicioTutor() {
         )}
         {pets?.map((p) => <CartaoPet key={p.id} pet={p} para={`/app/pets/${p.id}`} />)}
       </section>
+      </div>
     </main>
   );
 }

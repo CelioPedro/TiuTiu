@@ -7,6 +7,7 @@ import "./styles.css";
 import "./styles-agenda.css";
 import "./styles-tutor.css";
 import "./styles-whats.css";
+import "./styles-desktop.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

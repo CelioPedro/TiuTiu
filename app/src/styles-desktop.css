@@ -1,0 +1,36 @@
+/* ═══ Área do tutor no computador (≥ 900 px). No celular nada muda. ═══ */
+.inicio-colunas { display: grid; gap: 1.75rem; align-items: start; }
+/* títulos das colunas com a mesma altura (um tem botão ao lado, o outro não) */
+.inicio-colunas > section > .linha:first-child { min-height: 44px; }
+
+@media (min-width: 900px) {
+  .app-tutor { max-width: 1120px; padding: calc(var(--topo-seguro) + 1.25rem) 2rem 3rem; }
+
+  /* cabeçalho: logo à esquerda, menu no centro, horário à direita */
+  .topo { margin-bottom: 2.5rem; min-height: 56px; }
+  .abas {
+    top: calc(var(--topo-seguro) + 1.25rem); bottom: auto; left: 50%; transform: translateX(-50%);
+    background: var(--branco); box-shadow: var(--sombra); z-index: 30;
+  }
+  .abas a, .abas button { flex-direction: row; display: flex; align-items: center; gap: 0.45rem; min-width: 0; padding: 0.6rem 1rem; color: var(--tinta); font-size: 0.9rem; }
+  .abas svg { width: 18px; height: 18px; }
+  .abas .ativa { color: #fff; }
+
+  /* páginas de uma coluna ficam numa largura confortável de leitura */
+  .app-tutor > main { max-width: 760px; margin-inline: auto; width: 100%; }
+  .app-tutor > main.inicio { max-width: none; }
+  .inicio-colunas { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; }
+  .inicio h1 { font-size: 4.5rem; }
+
+  /* agendar: horários numa grade mais larga; botão de continuar sem a barra de abas embaixo */
+  .grade-horarios { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  .barra-acao { bottom: 16px; }
+
+  /* WhatsApp flutuante e avisos: alinhados ao conteúdo, sem barra de abas embaixo */
+  .botao-whats { right: max(24px, calc(50% - 560px + 24px)); bottom: 28px; }
+  .toast-area { bottom: 32px; }
+
+  /* WhatsApp simulado: janela de conversa no centro, como no WhatsApp Web */
+  .whats { max-width: 520px; min-height: 0; height: calc(100dvh - 4rem); margin: 2rem auto; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45); }
+  .whats-conversa { overflow-y: auto; }
+}
