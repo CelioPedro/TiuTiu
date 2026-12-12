@@ -48,7 +48,7 @@ export function App() {
     return () => clearInterval(t);
   }, []);
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}>
       <Routes>
         <Route path="/" element={<Raiz />} />
         <Route path="/entrar" element={<Entrar />} />

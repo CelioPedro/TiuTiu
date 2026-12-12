@@ -1,0 +1,73 @@
+# Publica a landing e o app no GitHub Pages a cada push no main:
+#   https://<usuário>.github.io/TiuTiu/      → site/ (landing)
+#   https://<usuário>.github.io/TiuTiu/app/  → app/  (sistema, dados simulados)
+# Antes do primeiro envio: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    env:
+      RAIZ: /${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            site/package-lock.json
+            app/package-lock.json
+
+      - name: Landing
+        working-directory: site
+        run: |
+          npm ci
+          BASE=$RAIZ npm run build
+
+      - name: App (testes + build)
+        working-directory: app
+        run: |
+          npm ci
+          npm test
+          BASE=${RAIZ}app/ npm run build
+
+      - name: Juntar os dois
+        run: |
+          mkdir -p publicar
+          cp -r site/dist/. publicar/
+          mkdir -p publicar/app
+          cp -r app/dist/. publicar/app/
+          # o Pages não conhece as rotas do app: qualquer endereço inexistente abre o app,
+          # que já sabe que está em /app/ e mostra a tela certa (ex.: /TiuTiu/app/agenda)
+          cp app/dist/index.html publicar/404.html
+          touch publicar/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publicar
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

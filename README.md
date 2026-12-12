@@ -16,6 +16,16 @@ cd app  && npm install && npm run dev    # http://localhost:5228
 cd app  && npm test                      # 134 testes (regras do app e do banco futuro)
 ```
 
+## Publicação (GitHub Pages)
+
+A cada push no `main`, o fluxo [`.github/workflows/pages.yml`](.github/workflows/pages.yml) roda os testes do app,
+monta os dois projetos e publica:
+
+- landing: https://celiopedro.github.io/TiuTiu/
+- app: https://celiopedro.github.io/TiuTiu/app/
+
+Na primeira vez é preciso ativar em **Settings → Pages → Source: GitHub Actions**.
+
 Na landing, os botões **Agendar** abrem o painel de contato com o link **Agende pelo app**
 (no computador leva ao app local; publicado, a `app.tiu26.com.br`).
 
